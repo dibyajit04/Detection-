@@ -1,0 +1,16 @@
+$files = @(
+"backend\app\__init__.py",
+"backend\app\core\__init__.py",
+"backend\app\database\__init__.py",
+"backend\app\models\__init__.py",
+"backend\app\schemas\__init__.py",
+"backend\app\routes\__init__.py",
+"backend\app\services\__init__.py",
+"backend\app\ml\__init__.py",
+"backend\app\websocket\__init__.py",
+"backend\app\utils\__init__.py"
+)
+
+foreach ($file in $files) {
+    New-Item -ItemType File -Force -Path $file
+} 
