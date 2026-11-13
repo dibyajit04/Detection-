@@ -1,11 +1,1 @@
-
-from app.database.connection import engine
-
-try:
-    with engine.connect() as connection:
-        print("PostgreSQL connected successfully!")
-        print("Database connection is working.")
-
-except Exception as e:
-    print("Database connection failed:")
-    print(e)
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h 127.0.0.1 -p 5434 -U postgres -d postgres
