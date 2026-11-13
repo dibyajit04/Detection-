@@ -1,47 +1,11 @@
-.
-import os
-from urllib.parse import quote_plus
 
-class Settings:
-    DATABASE_USER = "ai_detect_admin"
-    DATABASE_PASSWORD = "YOUR_NEW_PASSWORD"
-    DATABASE_HOST = "127.0.0.1"
-    DATABASE_PORT = "5434"
-    DATABASE_NAME = "ai_fault_db"
+from app.database.connection import engine
 
-    DATABASE_URL = (
-        f"postgresql+psycopg://{DATABASE_USER}:"
-        f"{quote_plus(DATABASE_PASSWORD)}@"
-        f"{DATABASE_HOST}:{DATABASE_PORT}/"
-        f"{DATABASE_NAME}"
-    )
+try:
+    with engine.connect() as connection:
+        print("PostgreSQL connected successfully!")
+        print("Database connection is working.")
 
-settings = Settings()
-
-
-
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
-
-from app.core.config import settings
-
-engine = create_engine(
-    settings.DATABASE_URL,
-    pool_pre_ping=True
-)
-
-SessionLocal = sessionmaker(
-    autocommit=False,
-    autoflush=False,
-    bind=engine
-)
-
-Base = declarative_base()
-
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+except Exception as e:
+    print("Database connection failed:")
+    print(e)
