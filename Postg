@@ -1,2 +1,4 @@
 & "C:\Program Files\PostgreSQL\18\bin\initdb.exe" -D "$env:USERPROFILE\pgdata-ai-fault" -U postgres -A scram-sha-256 -W
 & "C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe" -D "$env:USERPROFILE\pgdata-ai-fault" -l "$env:USERPROFILE\pgdata-ai-fault\server.log" -o "-p 5434" start
+& "C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe" status -D "$env:USERPROFILE\pgdata-ai-fault"
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -p 5434 -d postgres
