@@ -1,0 +1,19 @@
+$folders = @(
+    "backend\app",
+    "backend\app\core",
+    "backend\app\database",
+    "backend\app\models",
+    "backend\app\schemas",
+    "backend\app\routes",
+    "backend\app\services",
+    "backend\app\ml",
+    "backend\app\ml\trained_models",
+    "backend\app\websocket",
+    "backend\app\utils",
+    "backend\migrations",
+    "backend\tests"
+)
+
+foreach ($folder in $folders) {
+    New-Item -ItemType Directory -Force -Path $folder
+}
