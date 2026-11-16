@@ -1,16 +1,21 @@
-$files = @(
-"backend\app\__init__.py",
-"backend\app\core\__init__.py",
-"backend\app\database\__init__.py",
-"backend\app\models\__init__.py",
-"backend\app\schemas\__init__.py",
-"backend\app\routes\__init__.py",
-"backend\app\services\__init__.py",
-"backend\app\ml\__init__.py",
-"backend\app\websocket\__init__.py",
-"backend\app\utils\__init__.py"
+
+from fastapi import FastAPI
+
+app = FastAPI(
+    title="AI Fault Detection System",
+    description="Offline AI Fault Detection API",
+    version="1.0.0"
 )
 
-foreach ($file in $files) {
-    New-Item -ItemType File -Force -Path $file
-} 
+@app.get("/")
+def home():
+    return {
+        "message": "AI Fault Detection System API is running!",
+        "status": "success"
+    }
+
+@app.get("/health")
+def health_check():
+    return {
+        "status": "healthy"
+    }
